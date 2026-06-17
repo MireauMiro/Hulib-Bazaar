@@ -231,7 +231,7 @@ function IconList({ active }: { active: boolean }) {
 
 const MY_CATS_VALUE = "__my__";
 
-export default function ListingsPage() {
+function ListingsContent() {
   const [view, setView] = useState<"grid" | "compact">("grid");
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -520,5 +520,13 @@ export default function ListingsPage() {
         </SheetContent>
       </Sheet>
     </div>
+  );
+}
+
+export default function ListingsPage() {
+  return (
+    <Suspense fallback={null}>
+      <ListingsContent />
+    </Suspense>
   );
 }
