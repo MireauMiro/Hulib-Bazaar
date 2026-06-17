@@ -1,0 +1,13 @@
+# Netlify config for SellLocal (Turborepo + Next.js)
+# The Next.js app lives in apps/web; the build runs from the repo root via Turbo.
+
+[build]
+  command = "npm run build"
+  publish = "apps/web/.next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Official Next.js runtime — handles SSR, image optimization, and routing.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

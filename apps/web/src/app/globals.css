@@ -1,0 +1,257 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+
+    --primary: 276 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 47%;
+
+    --accent: 276 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 276 100% 50%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+  }
+}
+
+button[data-state="open"] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+[data-item-actions] > * {
+  position: relative;
+  top: -3px;
+}
+
+[cmdk-group-heading] {
+  padding: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #333;
+  font-family: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-hulib-nav-trigger] {
+  font-family: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #333;
+  background: transparent;
+  border: 3px solid #333;
+  border-radius: 8px;
+  padding: 8px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  white-space: nowrap;
+  box-shadow: 0 8px 0 0 #333;
+  transform: translateY(0);
+  transition:
+    box-shadow 420ms cubic-bezier(0.34, 0, 0.36, 1),
+    transform 420ms cubic-bezier(0.34, 0, 0.36, 1),
+    border-color 200ms ease,
+    color 200ms ease,
+    background 200ms ease;
+}
+
+[data-hulib-nav-trigger]:hover {
+  box-shadow: 0 3px 0 0 #333;
+  transform: translateY(5px);
+  transition:
+    box-shadow 270ms cubic-bezier(0.34, 0, 0.36, 1),
+    transform 270ms cubic-bezier(0.34, 0, 0.36, 1);
+}
+
+[data-hulib-nav-trigger][data-state="open"] {
+  box-shadow: 0 3px 0 0 #333;
+  transform: translateY(5px);
+}
+
+.hulib-nav-link {
+  font-family: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #333;
+  text-decoration: none;
+  border: 3px solid #333;
+  border-radius: 8px;
+  padding: 8px 18px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  white-space: nowrap;
+  box-shadow: 0 8px 0 0 #333;
+  transform: translateY(0);
+  transition:
+    box-shadow 420ms cubic-bezier(0.34, 0, 0.36, 1),
+    transform 420ms cubic-bezier(0.34, 0, 0.36, 1),
+    color 200ms ease;
+}
+
+.hulib-nav-link:hover {
+  box-shadow: 0 3px 0 0 #333;
+  transform: translateY(5px);
+  transition:
+    box-shadow 270ms cubic-bezier(0.34, 0, 0.36, 1),
+    transform 270ms cubic-bezier(0.34, 0, 0.36, 1);
+}
+
+[data-hulib-nav-viewport] {
+  box-shadow: 0 6px 0 0 #333;
+}
+
+[data-sheet-side="right"]  { box-shadow: -6px 0 0 0 #333; }
+[data-sheet-side="left"]   { box-shadow:  6px 0 0 0 #333; }
+[data-sheet-side="top"]    { box-shadow:  0  6px 0 0 #333; }
+[data-sheet-side="bottom"] { box-shadow:  0 -6px 0 0 #333; }
+
+.hulib-switch {
+  position: relative;
+  isolation: isolate;
+  transition: background 200ms ease;
+}
+
+.hulib-switch::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  bottom: 8px;
+  border-radius: 9999px;
+  z-index: 0;
+  pointer-events: none;
+  transition: background 200ms ease;
+}
+
+.hulib-switch[data-state=unchecked] {
+  background: #333;
+}
+.hulib-switch[data-state=unchecked]::before {
+  border-top: 1px solid transparent;
+  border-right: 2px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 2px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(to top, #333 0%, #ddd 100%) border-box;
+}
+
+.hulib-switch[data-state=checked] {
+  background: #009940;
+}
+.hulib-switch[data-state=checked]::before {
+  border-top: 1px solid transparent;
+  border-right: 2px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 2px solid transparent;
+  background:
+    linear-gradient(#00cc55, #00cc55) padding-box,
+    linear-gradient(to top, #009940 0%, #00cc55 100%) border-box;
+}
+
+.hulib-switch[data-disabled] {
+  opacity: 0.5;
+}
+.hulib-switch[data-disabled]::before {
+  pointer-events: none;
+}
+
+/* Underline animates outward from center on hover */
+.underline-center {
+  position: relative;
+}
+.underline-center::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: #9900ff;
+  transition: width 0.25s ease, left 0.25s ease;
+}
+.underline-center:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+@keyframes hulib-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+[data-sonner-toast][data-styled=true] [data-close-button] {
+  position: absolute !important;
+  left: auto !important;
+  right: 8px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  height: 28px !important;
+  width: 28px !important;
+  border-radius: 6px !important;
+  border: none !important;
+  background: transparent !important;
+  color: rgba(51, 51, 51, 0.45) !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: color 150ms ease, background 150ms ease !important;
+}
+[data-sonner-toast][data-styled=true] [data-close-button]:hover {
+  color: #333 !important;
+  background: rgba(51, 51, 51, 0.08) !important;
+}
+[data-sonner-toast][data-styled=true] [data-close-button] svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+[data-sonner-toast][data-styled=true]:has([data-description]) [data-close-button] {
+  top: 14px !important;
+  transform: none !important;
+}

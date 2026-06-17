@@ -1,0 +1,16 @@
+node_modules
+.next
+.turbo
+dist
+
+# IDE
+.idea
+.vscode
+.DS_Store
+
+# Netlify
+.netlify
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
